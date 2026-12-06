@@ -6,3 +6,5 @@ playwright-report/
 .vercel/
 *.local
 output/
+
+.verification/

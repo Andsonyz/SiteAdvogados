@@ -10,13 +10,15 @@
     "dev": "node scripts/vite.mjs dev --host 127.0.0.1",
     "doctor": "node scripts/doctor.mjs",
     "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && node scripts/vite.mjs build",
+    "build": "npm run typecheck && node scripts/vite.mjs build && node scripts/seo.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "playwright test",
     "test:assets": "node --test tests/brand-assets.test.mjs",
     "test:runtime": "node --test tests/runtime.test.mjs",
     "verify:dev": "playwright test --config playwright.runtime.config.ts",
-    "verify": "npm run doctor && npm run test:runtime && npm run verify:dev && npm run build && npm run test:assets && playwright test --workers=1"
+    "verify": "npm run doctor && npm run test:runtime && npm run verify:dev && npm run build && npm run test:assets && playwright test --workers=1",
+    "seo:assets": "node scripts/seo.mjs --assets",
+    "test:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.0",

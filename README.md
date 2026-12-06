@@ -129,4 +129,8 @@ A [auditoria final](docs/auditoria-final-2026-11-24.md) relaciona cada requisito
 
 Os títulos legíveis da referência de 24/11 foram incorporados. Os trechos pequenos demais para transcrição foram reescritos com autorização do usuário, em linguagem formal e dentro dos fatos profissionais confirmados. O conteúdo continua centralizado em `src/data/site.ts`. Antes de ampliar critérios de benefícios, confirme em fonte oficial, como a [página do BPC no INSS](https://www.gov.br/inss/pt-br/noticias/como-pedir-beneficio-de-prestacao-continuada-bpc). Não são exibidos endereço, credenciais, valores, prazos ou resultados não confirmados.
 
-Título, descrição, favicon e idioma pt-BR estão configurados, sem inventar domínio canônico. O HTML inicial traz metadados e contato alternativo sem JavaScript; a interface é uma SPA. Publicação, verificação em hospedagem real e a OAB correta continuam para etapa posterior.
+O build gera HTML por rota, títulos, descrições, metadados de compartilhamento, sitemap e ícones em formatos compatíveis. O modo de indexação e o domínio são definidos em `seo.config.json`. A OAB permanece ausente até confirmação do dado correto. Consulte `docs/seo-publicacao.md` para publicação e verificação nos buscadores.
+
+## Busca e apresentação
+
+O build agora gera conteúdo estático por rota, ícones compatíveis e metadados de busca/compartilhamento. Consulte [configuração e publicação SEO](docs/seo-publicacao.md). Execute `npm run test:seo` após o build.
