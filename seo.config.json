@@ -1,0 +1,14 @@
+{
+  "mode": "demo",
+  "origin": "",
+  "name": "Iara Santos",
+  "entityType": "LegalService",
+  "icon": "public/favicon.svg",
+  "portrait": "public/images/iara-santos.png",
+  "card": true,
+  "imageAlt": "Iara Santos — Advocacia Previdenciária em Mossoró/RN — Demonstração de site",
+  "background": "#653d3d",
+  "iconMaster": "assets/brand/monograma-original.png",
+  "cardSubtitle": "Advocacia Previdenciária",
+  "cardLocation": "Mossoró / RN"
+}

@@ -58,7 +58,7 @@ test('service entry comes from the right, cross-service from the right and home 
   await page.getByRole('link', { name: 'Conhecer aposentadorias', exact: true }).click()
   await expect(page).toHaveURL('/aposentadorias')
   await expectEntry(page, 0, 1)
-  await expect(page).toHaveTitle('Aposentadorias | Iara Santos')
+  await expect(page).toHaveTitle('Demonstração de site | Aposentadorias | Iara Santos')
   await page.locator('.other-service a').click()
   await expect(page).toHaveURL('/bpc')
   await expectEntry(page, 1, 1)

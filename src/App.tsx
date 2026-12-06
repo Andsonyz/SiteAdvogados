@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import { site } from './data/site'
+import seo from '../seo.config.json'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -23,10 +24,23 @@ function NavigationEffects() {
     const service = site.services.find(item => pathname === `/${item.slug}`)
     const title = service ? `${service.shortTitle} | ${site.professional.name}` : pathname === '/' ? site.seo.title : `${site.ui.notFoundLabel} | ${site.professional.name}`
     const description = service?.description ?? site.seo.description
-    document.title = title
+    const displayTitle = seo.mode === 'demo' ? `Demonstração de site | ${title}` : title
+    document.title = displayTitle
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', displayTitle)
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', description)
+    const known = pathname === '/' || Boolean(service)
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (known && seo.origin) {
+      canonical?.setAttribute('href', `${seo.origin}${pathname}`)
+      document.querySelector('meta[property="og:url"]')?.setAttribute('content', `${seo.origin}${pathname}`)
+    } else {
+      canonical?.removeAttribute('href')
+      document.querySelector('meta[property="og:url"]')?.removeAttribute('content')
+    }
+    document.querySelector('meta[name="robots"]')?.setAttribute('content', seo.mode === 'official' && known ? 'index, follow, max-image-preview:large' : 'noindex, follow')
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', displayTitle)
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description)
     // Complete navigation before paint, so a deferred focus cannot steal the user's first interaction.
     const target = hash ? document.getElementById(hash.slice(1)) : document.getElementById('main-content')
     if (hash && target) {
